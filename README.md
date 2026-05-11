@@ -3,7 +3,7 @@
 ![Python Version](https://img.shields.io/badge/python-3.11%2B-blue)
 ![FastAPI](https://img.shields.io/badge/FastAPI-0.109.0-green)
 ![Redis](https://img.shields.io/badge/Redis-Cache-red)
-[![CI](https://github.com/SeuUsuario/motor-regras-financeiras/actions/workflows/ci.yml/badge.svg)](https://github.com/SeuUsuario/motor-regras-financeiras/actions)
+[![CI](https://github.com/matheus-deoliveira/python-financial-rules-engine/actions/workflows/ci.yml/badge.svg)](https://github.com/matheus-deoliveira/python-financial-rules-engine/actions)
 ![License](https://img.shields.io/badge/License-MIT-purple)
 
 ## Descrição do Projeto
@@ -21,7 +21,7 @@ Este projeto tira vantagem de padrões de projeto de Engenharia de Software:
 
 ```mermaid
 graph TD;
-    A[Credit Analzye API Request] --> B{Cache (Redis Hit?)};
+    A[Credit Analzye API Request] ---> B{Possui Cache?};
     B -- Yes --> C[Return cached Approval/Rejection Response];
     B -- No --> D[Build Validaton Chain];
     D --> E[1. Regra de Score]
