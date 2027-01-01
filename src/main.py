@@ -17,7 +17,7 @@ app = FastAPI(
     lifespan=lifespan
 )
 
-# Exception handlers globais
+# Global exception handlers
 @app.exception_handler(Exception)
 async def global_exception_handler(request: Request, exc: Exception):
     logging.error(f"Erro inesperado: {exc}")
@@ -34,7 +34,7 @@ async def validation_exception_handler(request: Request, exc: ValidationError):
     )
 
 
-# Registrando roteadores
+# Register the routers
 app.include_router(credit.router)
 app.include_router(rates.router)
 

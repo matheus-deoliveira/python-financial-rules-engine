@@ -9,7 +9,7 @@ logger = logging.getLogger(__name__)
 
 
 class RedisIdempotencyService:
-    """Serviço de Cache para controle de Idempotência via Redis"""
+    """Redis cache for idempotent responses"""
 
     def __init__(self, redis_client: Redis):
         self.redis = redis_client
@@ -19,7 +19,7 @@ class RedisIdempotencyService:
         return hashlib.md5(payload_str.encode("utf-8")).hexdigest()
 
     async def get_cached_result(self, payload_dict: dict) -> Optional[dict]:
-        """Verifica se existe um resultado em cache"""
+        """Return the cached result, if any"""
         request_hash = self._generate_hash(payload_dict)
         try:
             cached_data = await self.redis.get(f"idempotency:{request_hash}")
@@ -31,7 +31,7 @@ class RedisIdempotencyService:
         return None
 
     async def set_cached_result(self, payload_dict: dict, result: dict, ttl_seconds: int = 600) -> None:
-        """Salva o resultado em cache por 10 minutos (600s) default"""
+        """Cache the result, for 10 minutes (600s) by default"""
         request_hash = self._generate_hash(payload_dict)
         try:
             await self.redis.setex(

@@ -4,11 +4,12 @@
 ![FastAPI](https://img.shields.io/badge/FastAPI-0.109.0-green)
 ![Redis](https://img.shields.io/badge/Redis-Cache-red)
 [![CI](https://github.com/matheus-deoliveira/python-financial-rules-engine/actions/workflows/ci.yml/badge.svg)](https://github.com/matheus-deoliveira/python-financial-rules-engine/actions)
-![License](https://img.shields.io/badge/License-MIT-purple)
+
+**In short (English):** an API that runs credit rules in a chain (each rule can reject or pass to the next one) and picks the interest rate by customer risk. Credit analysis responses are cached in Redis for 10 minutes. Python, FastAPI and pytest. The rules are examples, for study.
 
 ## Descrição do Projeto
 
-Este é um projeto construído e planejado para atuar como uma **API Assíncrona de Validação de Crédito e Cálculo de Taxas Financeiras**. A API utiliza Redis como cache para assegurar idempotência das propostas. A arquitetura empregada isola os domínios seguindo princípios táticos modulares.
+Este é um projeto construído e planejado para atuar como uma **API Assíncrona de Validação de Crédito e Cálculo de Taxas Financeiras**. A análise de crédito guarda cada resposta no Redis por 10 minutos, e uma solicitação idêntica nesse período recebe a resposta guardada. A arquitetura empregada isola os domínios seguindo princípios táticos modulares.
 
 ## Por que os Padrões Foram Escolhidos?
 
@@ -21,9 +22,9 @@ Este projeto tira vantagem de padrões de projeto de Engenharia de Software:
 
 ```mermaid
 graph TD;
-    A[Credit Analzye API Request] ---> B{Possui Cache?};
+    A[Credit Analyze API Request] ---> B{Possui Cache?};
     B -- Yes --> C[Return cached Approval/Rejection Response];
-    B -- No --> D[Build Validaton Chain];
+    B -- No --> D[Build Validation Chain];
     D --> E[1. Regra de Score]
     E --> F[2. Regra de Renda]
     F --> G[3. Regra de Valor Máx]
@@ -82,9 +83,9 @@ curl -X POST http://localhost:8000/api/v1/rates/calculate \
 
 ## Testes Unitários e Integração Assíncronos
 
-A estrutura possui ampla cobertura nativa de testes `pytest` assíncronos. Para garantir:
+O projeto tem testes assíncronos com `pytest`. Para rodar:
 ```bash
 poetry run pytest -v
-# Ou em fallback enviroment
+# Ou em fallback environment
 pytest -v
 ```

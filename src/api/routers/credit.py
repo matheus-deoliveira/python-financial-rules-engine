@@ -15,12 +15,12 @@ async def analyze_credit(
 ) -> CreditResponse:
     request_dict = request.model_dump()
     
-    # 1. Tentar pegar do cache
+    # 1. Try the cache
     cached_value = await cache_service.get_cached_result(request_dict)
     if cached_value:
         return CreditResponse(**cached_value)
 
-    # 2. Processar Regras de Negócio (Chain of Responsibility)
+    # 2. Run the business rules (Chain of Responsibility)
     chain = build_analise_credito_chain()
     is_approved, reason = chain.validate(request)
     
@@ -28,7 +28,7 @@ async def analyze_credit(
     
     response = CreditResponse(status=status, reason=reason)
     
-    # 3. Salvar no cache (idempotência 10 minutos)
+    # 3. Save to the cache (10 minutes)
     await cache_service.set_cached_result(request_dict, response.model_dump())
     
     return response

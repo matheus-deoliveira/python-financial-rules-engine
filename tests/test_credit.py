@@ -56,7 +56,7 @@ async def test_credit_analysis_rejected_low_score(base_credit_payload):
 async def test_credit_analysis_rejected_income_commitment(base_credit_payload):
     payload = base_credit_payload.copy()
     payload["requested_amount"] = 8000.0
-    payload["installments"] = 2  # Parcela = 4000 (maior que 30% da renda de 3000 = 900)
+    payload["installments"] = 2  # Installment = 4000, above 30% of the 3000 income (900)
     
     async with AsyncClient(transport=ASGITransport(app=app), base_url="http://test") as ac:
         response = await ac.post("/api/v1/credit/analyze", json=payload)
