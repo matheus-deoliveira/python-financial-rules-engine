@@ -18,7 +18,7 @@ class RateStrategy(ABC):
         pass
 
     def calculate(self, request: RateRequest) -> Decimal:
-        # Calcular agravo (additional rate)
+        # Additional rate: 0.1 for each full R$ 5,000 above R$ 10,000
         agravo = Decimal("0")
         if request.requested_amount > Decimal("10000"):
             excesso = request.requested_amount - Decimal("10000")
@@ -40,7 +40,7 @@ class PrimeClientStrategy(RateStrategy):
 
 
 class StandardClientStrategy(RateStrategy):
-    """Credit Score entre 500 e 800"""
+    """Credit Score between 500 and 800"""
     @property
     def base_rate(self) -> Decimal:
         return Decimal("2.5")
@@ -62,7 +62,7 @@ class HighRiskStrategy(RateStrategy):
 
 
 class RateStrategySelector:
-    """Seleciona dinamicamente a estratégia correta"""
+    """Select the strategy for the given score"""
     
     @staticmethod
     def select_strategy(score: int) -> RateStrategy:

@@ -24,7 +24,7 @@ class AnaliseCreditoRule(ABC):
 
 class RegraScore(AnaliseCreditoRule):
     """
-    ScoreRule: Se credit_score < 300, REJEITAR (Motivo: Score muito baixo)
+    Reject when the credit score is below 300.
     """
     def validate(self, request: CreditRequest) -> Tuple[bool, Optional[str]]:
         if request.credit_score < 300:
@@ -34,7 +34,7 @@ class RegraScore(AnaliseCreditoRule):
 
 class RegraComprometimentoRenda(AnaliseCreditoRule):
     """
-    IncomeCommitmentRule: O valor da parcela não pode exceder 30% da renda.
+    The installment must not exceed 30% of monthly income.
     """
     def validate(self, request: CreditRequest) -> Tuple[bool, Optional[str]]:
         valor_parcela = request.requested_amount / request.installments
@@ -45,7 +45,7 @@ class RegraComprometimentoRenda(AnaliseCreditoRule):
 
 class RegraValorMaximo(AnaliseCreditoRule):
     """
-    MaxAmountRule: Se credit_score < 500, o valor máximo solicitado não pode exceder R$ 10.000,00.
+    With a credit score below 500, the requested amount must not exceed R$ 10,000.00.
     """
     def validate(self, request: CreditRequest) -> Tuple[bool, Optional[str]]:
         if request.credit_score < 500 and request.requested_amount > Decimal("10000"):
@@ -54,7 +54,7 @@ class RegraValorMaximo(AnaliseCreditoRule):
 
 
 def build_analise_credito_chain() -> AnaliseCreditoRule:
-    """Constrói e retorna a cadeia de validação de crédito"""
+    """Build and return the credit validation chain"""
     regra_score = RegraScore()
     regra_renda = RegraComprometimentoRenda()
     regra_valor = RegraValorMaximo()

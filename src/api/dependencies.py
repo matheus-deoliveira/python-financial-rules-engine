@@ -11,7 +11,7 @@ logger = logging.getLogger(__name__)
 
 REDIS_URL = os.getenv("REDIS_URL", "redis://localhost:6379/0")
 
-# Instância global
+# Global instance
 redis_client = None
 
 @asynccontextmanager

@@ -2,7 +2,7 @@
 name = "motor-regras-financeiras"
 version = "0.1.0"
 description = "Motor de Regras Financeiras Assíncrono com FastAPI e Redis (DDD, Chain of Responsibility, Strategy)"
-authors = ["Engenheiro de Software Sênior <you@example.com>"]
+authors = ["Matheus de Oliveira"]
 readme = "README.md"
 packages = [{include = "src"}]
 
